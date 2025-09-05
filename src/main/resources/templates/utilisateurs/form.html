@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${utilisateur.id} != null ? 'Modifier utilisateur' : 'Nouvel utilisateur'">Nouvel utilisateur</title>
+</head>
+<body>
+<h2 th:text="${utilisateur.id} != null ? '✏ Modifier utilisateur' : '➕ Ajouter un utilisateur'">Ajouter un utilisateur</h2>
+
+<form th:action="@{/utilisateurs/save}" method="post" th:object="${utilisateur}">
+    <label>Nom :</label>
+    <input type="text" th:field="*{nom}" required/><br/>
+
+    <label>Email :</label>
+    <input type="email" th:field="*{email}" required/><br/>
+
+    <label>Rôle :</label>
+    <select th:field="*{role}" required>
+        <option value="">-- Sélectionner --</option>
+        <option value="ETUDIANT">Étudiant</option>
+        <option value="ENSEIGNANT">Enseignant</option>
+        <option value="ADMIN">Admin</option>
+    </select><br/><br/>
+
+    <button type="submit">💾 Enregistrer</button>
+</form>
+
+<a th:href="@{/utilisateurs}">⬅ Retour à la liste</a>
+</body>
+</html>

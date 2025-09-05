@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des salles</title>
+</head>
+<body>
+<h2>🏫 Liste des salles</h2>
+
+<a th:href="@{/salles/form}">➕ Ajouter une salle</a>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Code</th>
+        <th>Nom</th>
+        <th>Capacité</th>
+        <th>Équipements</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="s : ${salles}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.code}"></td>
+        <td th:text="${s.nom}"></td>
+        <td th:text="${s.capacite}"></td>
+        <td th:text="${s.equipements}"></td>
+        <td>
+            <a th:href="@{/salles/form(id=${s.id})}">✏ Modifier</a> |
+            <a th:href="@{|/salles/delete/${s.id}|}">🗑 Supprimer</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/}">⬅ Retour accueil</a>
+</body>
+</html>

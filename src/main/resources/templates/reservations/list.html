@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des réservations</title>
+</head>
+<body>
+<h2>📅 Liste des réservations</h2>
+
+<a th:href="@{/reservations/form}">➕ Ajouter une réservation</a>
+
+<table border="1">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Utilisateur</th>
+    <th>Salle</th>
+    <th>Date</th>
+    <th>Heure Début</th>
+    <th>Heure Fin</th>
+    <th>Annulée</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="r : ${reservations}">
+    <td th:text="${r.id}"></td>
+    <td th:text="${r.utilisateur.nom}"></td>
+    <td th:text="${r.salle.nom}"></td>
+    <td th:text="${r.date}"></td>
+    <td th:text="${r.heureDebut}"></td>
+    <td th:text="${r.heureFin}"></td>
+    <td th:text="${r.annulee} ? 'Oui' : 'Non'"></td>
+    <td>
+      <a th:href="@{|/reservations/form?id=${r.id}|}">✏ Modifier</a> |
+      <a th:href="@{|/reservations/delete/${r.id}|}">🗑 Supprimer</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<a th:href="@{/}">⬅ Retour accueil</a>
+</body>
+</html>

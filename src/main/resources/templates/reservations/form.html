@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${reservation.id} != null ? 'Modifier réservation' : 'Nouvelle réservation'">Nouvelle réservation</title>
+</head>
+<body>
+<h2 th:text="${reservation.id} != null ? '✏ Modifier réservation' : '➕ Ajouter une réservation'">Ajouter une réservation</h2>
+<div th:if="${errorMessage}" style="color:red; font-weight:bold;">
+  <p th:text="${errorMessage}"></p>
+</div>
+
+<form th:action="@{/reservations/save}" method="post" th:object="${reservation}">
+  <label>Utilisateur :</label>
+  <select th:field="*{utilisateur.id}" required>
+    <option th:each="u : ${utilisateurs}" th:value="${u.id}" th:text="${u.nom}">Utilisateur</option>
+  </select><br/>
+
+  <label>Salle :</label>
+  <select th:field="*{salle.id}" required>
+    <option th:each="s : ${salles}" th:value="${s.id}" th:text="${s.nom}">Salle</option>
+  </select><br/>
+
+  <label>Date :</label>
+  <input type="date" th:field="*{date}" required/><br/>
+
+  <label>Heure Début :</label>
+  <input type="time" th:field="*{heureDebut}" required/><br/>
+
+  <label>Heure Fin :</label>
+  <input type="time" th:field="*{heureFin}" required/><br/>
+
+  <label>Annulée :</label>
+  <input type="checkbox" th:field="*{annulee}"/><br/>
+
+  <button type="submit">💾 Enregistrer</button>
+</form>
+
+<a th:href="@{/reservations}">⬅ Retour à la liste</a>
+</body>
+</html>
